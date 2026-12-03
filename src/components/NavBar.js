@@ -1,59 +1,64 @@
+import React from 'react'
 
-function Navbar() {
+function NavBar({ goToPage }) {
   return (
     <nav className="navbar">
-    <div className="logo">
-  <img src="/monit.png" alt="Monit Logo" />
-</div>
+      <div className="logo">
+        <a href="/">
+          <img src="/monit.png" alt="Monit Logo" />
+        </a>
+      </div>
 
       <ul className="nav-links">
         <li>
-          <a href="#about">About Us</a>
+          <a href="/about">About Us</a>
         </li>
 
+       <li className="dropdown">
+ <a href="#" onClick={(e) => { e.preventDefault(); goToPage('/solutions') }}>
+    Solutions ▾
+  </a>
+
+  <ul className="dropdown-menu">
+    <li><a href="#" onClick={(e) => { e.preventDefault(); goToPage('/solutions') }}>Energy</a></li>
+    <li><a href="#" onClick={(e) => { e.preventDefault(); goToPage('/solutions') }}>Smart Utilities</a></li>
+    <li><a href="#" onClick={(e) => { e.preventDefault(); goToPage('/solutions') }}>Industry 4.0</a></li>
+    <li><a href="#" onClick={(e) => { e.preventDefault(); goToPage('/solutions') }}>Road Safety</a></li>
+    <li><a href="#" onClick={(e) => { e.preventDefault(); goToPage('/solutions') }}>Connected Shipping</a></li>
+    <li><a href="#" onClick={(e) => { e.preventDefault(); goToPage('/solutions') }}>Smart Cities</a></li>
+  </ul>
+</li>
+
         <li className="dropdown">
-          <a href="#solutions">Solutions ▾</a>
+          <a href="/industries">Industries ▾</a>
 
           <ul className="dropdown-menu">
-            <li><a href="#smart-utilities">Smart Utilities</a></li>
-            <li><a href="#road-safety">Road Safety</a></li>
-            <li><a href="#industry">Industry 4.0</a></li>
-            <li><a href="#energy">Energy</a></li>
-            <li><a href="#shipping">Connected Shipping</a></li>
-            <li><a href="#smart-cities">Smart Cities</a></li>
+            <li><a href="/industries">Industrial</a></li>
+            <li><a href="/industries">Construction</a></li>
+            <li><a href="/industries">Utilities</a></li>
+            <li><a href="/industries">Government</a></li>
+            <li><a href="/industries">Logistics</a></li>
           </ul>
         </li>
 
         <li className="dropdown">
-          <a href="#industries">Industries ▾</a>
+          <a href="/technology">Technology ▾</a>
 
           <ul className="dropdown-menu">
-            <li><a href="#industrial">Industrial</a></li>
-            <li><a href="#construction">Construction</a></li>
-            <li><a href="#utilities">Utilities</a></li>
-            <li><a href="#government">Government</a></li>
-            <li><a href="#logistics">Logistics</a></li>
-          </ul>
-        </li>
-
-        <li className="dropdown">
-          <a href="#technology">Technology ▾</a>
-
-          <ul className="dropdown-menu">
-            <li><a href="#analytics">Analytics</a></li>
-            <li><a href="#cloud">Cloud Integration</a></li>
-            <li><a href="#connectivity">Connectivity</a></li>
-            <li><a href="#edge">Edge Computing</a></li>
-            <li><a href="#sensor">Sensor Technology</a></li>
+            <li><a href="/technology">Analytics</a></li>
+            <li><a href="/technology">Cloud Integration</a></li>
+            <li><a href="/technology">Connectivity</a></li>
+            <li><a href="/technology">Edge Computing</a></li>
+            <li><a href="/technology">Sensor Technology</a></li>
           </ul>
         </li>
 
         <li>
-          <a href="#contact">Contact</a>
+          <a href="/contact">Contact</a>
         </li>
       </ul>
     </nav>
   )
 }
 
-export default Navbar
+export default NavBar
