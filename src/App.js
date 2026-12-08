@@ -7,6 +7,7 @@ import Solutions from './pages/Solutions'
 import Industries from './pages/Industries'
 import Technology from './pages/Technology'
 import Contact from './pages/Contact'
+import Footer from './components/Footer'
 import './App.css'
 
 function App() {
@@ -25,14 +26,15 @@ function App() {
   }, [])
 
   const goToPage = (newPath) => {
-    window.history.pushState({}, '', newPath)
-    setPath(newPath)
-  }
+  window.history.pushState({}, '', newPath)
+  setPath(newPath)
+  window.scrollTo(0, 0)
+}
 
   let page = <Home goToPage={goToPage} />
 
   if (path === '/about') {
-    page = <About />
+  page = <About goToPage={goToPage} />
   } else if (path === '/solutions') {
     page = <Solutions />
   } else if (path === '/industries') {
@@ -47,6 +49,7 @@ function App() {
     <>
       <NavBar goToPage={goToPage} />
       {page}
+      <Footer />
     </>
   )
 }

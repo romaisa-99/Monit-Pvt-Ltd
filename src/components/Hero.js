@@ -1,7 +1,8 @@
+import React from 'react'
 
-function Hero() {
+function Hero({ goToPage }) {
   return (
-    <section className="hero" id="about">
+    <section className="hero">
       <div className="hero-text">
         <h1>About Us</h1>
 
@@ -9,11 +10,13 @@ function Hero() {
           Monit provides smart technology solutions to make industries more connected, efficient and intelligent.
         </p>
 
-        <button>Learn More</button>
+        <button onClick={() => goToPage('/about')}>
+          Learn More
+        </button>
       </div>
 
       <div className="hero-image">
-        <video autoPlay muted loop controls>
+        <video autoPlay muted loop>
           <source src="/monit123.mp4" type="video/mp4" />
           Your browser does not support video.
         </video>
