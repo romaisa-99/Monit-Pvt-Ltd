@@ -47,7 +47,7 @@ function TechnologySection({ goToPage }) {
       </div>
 
       <button
-        className="technology-see-more"
+        className="site-button technology-see-more"
         onClick={() => goToPage('/technology')}
       >
         See More

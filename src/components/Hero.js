@@ -1,3 +1,4 @@
+
 import React from 'react'
 
 function Hero({ goToPage }) {
@@ -10,7 +11,10 @@ function Hero({ goToPage }) {
           Monit provides smart technology solutions to make industries more connected, efficient and intelligent.
         </p>
 
-        <button onClick={() => goToPage('/about')}>
+        <button
+          className="site-button"
+          onClick={() => goToPage('/about')}
+        >
           Learn More
         </button>
       </div>

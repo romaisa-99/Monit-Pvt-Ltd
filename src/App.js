@@ -4,6 +4,7 @@ import NavBar from './components/NavBar'
 import Home from './pages/Home'
 import About from './pages/About'
 import Solutions from './pages/Solutions'
+import SolutionDetails from './pages/SolutionDetails'
 import Industries from './pages/Industries'
 import Technology from './pages/Technology'
 import Contact from './pages/Contact'
@@ -26,17 +27,25 @@ function App() {
   }, [])
 
   const goToPage = (newPath) => {
-  window.history.pushState({}, '', newPath)
-  setPath(newPath)
-  window.scrollTo(0, 0)
-}
+    window.history.pushState({}, '', newPath)
+    setPath(newPath)
+    window.scrollTo(0, 0)
+  }
 
   let page = <Home goToPage={goToPage} />
 
   if (path === '/about') {
-  page = <About goToPage={goToPage} />
+    page = <About goToPage={goToPage} />
   } else if (path === '/solutions') {
-    page = <Solutions />
+    page = <Solutions goToPage={goToPage} />
+  } else if (path.startsWith('/solution/')) {
+    const solutionKey = path.split('/')[2]
+    page = (
+      <SolutionDetails
+        solutionKey={solutionKey}
+        goToPage={goToPage}
+      />
+    )
   } else if (path === '/industries') {
     page = <Industries />
   } else if (path === '/technology') {

@@ -18,7 +18,7 @@ function Footer() {
 
           <div className="footer-buttons">
 
-            <a href="/contact" className="footer-contact-btn">
+            <a href="/contact" className="site-button footer-contact-btn">
               Get in Touch <span>→</span>
             </a>
 

@@ -57,7 +57,7 @@ function Solution({ goToPage }) {
       </div>
 
       <button
-        className="explore-btn"
+        className="site-button explore-btn"
         onClick={() => goToPage('/solutions')}
       >
         Explore

@@ -54,7 +54,9 @@ function Contact() {
             <option>500+</option>
           </select>
 
-          <button type="submit">Get in Touch</button>
+          <button className="site-button" type="submit">
+            Get in Touch
+          </button>
 
           <p className="contact-privacy">
             By submitting this form, you agree to be contacted by Monit

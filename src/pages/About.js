@@ -1,3 +1,4 @@
+
 import React from 'react'
 
 function About({ goToPage }) {
@@ -21,17 +22,14 @@ function About({ goToPage }) {
 
         <div className="about-card">
           <div className="about-icon">✧</div>
-
           <h3>Safety First</h3>
-
           <p>
             We believe that people and workplace safety should
             always come first. Our approach focuses on helping
             organizations create safer working environments.
           </p>
-
           <button
-            className="about-learn-btn"
+            className="site-button"
             onClick={() => goToPage('/contact')}
           >
             Contact Us
@@ -40,17 +38,14 @@ function About({ goToPage }) {
 
         <div className="about-card">
           <div className="about-icon">◎</div>
-
           <h3>Customer Focus</h3>
-
           <p>
             Every business has different needs. We focus on
             understanding customer challenges and providing
             solutions that support their goals.
           </p>
-
           <button
-            className="about-learn-btn"
+            className="site-button"
             onClick={() => goToPage('/contact')}
           >
             Contact Us
@@ -59,17 +54,14 @@ function About({ goToPage }) {
 
         <div className="about-card">
           <div className="about-icon">✦</div>
-
           <h3>Meaningful Impact</h3>
-
           <p>
             We aim to make everyday business operations more
             effective by supporting better resource management,
             improved processes and long-term growth.
           </p>
-
           <button
-            className="about-learn-btn"
+            className="site-button"
             onClick={() => goToPage('/contact')}
           >
             Contact Us

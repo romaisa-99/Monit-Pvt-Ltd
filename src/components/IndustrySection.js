@@ -2,7 +2,6 @@
 import React from 'react'
 
 function IndustrySection({ goToPage }) {
-
   const industries = [
     { icon: '▥', name: 'Industrial' },
     { icon: '⚒', name: 'Construction' },
@@ -25,20 +24,18 @@ function IndustrySection({ goToPage }) {
 
         {industries.map((industry, index) => (
           <div className="home-industry-card" key={index}>
-
             <div className="home-industry-icon">
               {industry.icon}
             </div>
 
             <h3>{industry.name}</h3>
-
           </div>
         ))}
 
       </div>
 
       <button
-        className="industries-see-more"
+        className="site-button industries-see-more"
         onClick={() => goToPage('/industries')}
       >
         See More <span>→</span>
