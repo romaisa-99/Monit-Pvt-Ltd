@@ -5,27 +5,27 @@ function Technology({ goToPage }) {
   const technologies = [
     {
       title: 'Data Analytics',
-      image: '/technology/analytics.jpg',
+      image: 'data-analytics.jpg',
       text: 'Transform information into useful insights that support smarter planning and decision-making.'
     },
     {
       title: 'Cloud Integration',
-      image: '/technology/cloud.jpg',
+      image: 'cloud.jpg',
       text: 'Connect digital systems and information through flexible cloud-based environments.'
     },
     {
       title: 'Connectivity',
-      image: '/technology/connectivity.jpg',
+      image: 'connectivity.jpg',
       text: 'Bring devices, platforms and people together through connected technologies.'
     },
     {
       title: 'Edge Computing',
-      image: '/technology/edge.jpg',
+      image: 'edge-technology.jpg',
       text: 'Process information closer to where it is generated to support responsive operations.'
     },
     {
       title: 'Sensor Technology',
-      image: '/technology/sensors.jpg',
+      image: 'technology-sensors.jpg',
       text: 'Collect real-world information to help monitor assets, environments and processes.'
     }
   ]

@@ -6,37 +6,37 @@ function Solutions({ goToPage }) {
     {
       key: 'energy',
       title: 'Energy',
-      image: '/energy.png',
+      image: '/energy.jpg',
       text: 'Improve visibility and management of energy assets and infrastructure.'
     },
     {
       key: 'smart-utilities',
       title: 'Smart Utilities',
-      image: '/utilities.png',
+      image: '/smart-utilities.jpg',
       text: 'Support smarter monitoring and management of essential utilities.'
     },
     {
       key: 'industry-4',
       title: 'Industry 4.0',
-      image: '/industry-4.0.png',
+      image: '/industry4.0.jpg',
       text: 'Bring digital technologies and connected processes into industry.'
     },
     {
       key: 'road-safety',
       title: 'Road Safety',
-      image: '/road-safety.png',
+      image: '/road-safety.jpg',
       text: 'Use connected technology to support safer roads and transport.'
     },
     {
       key: 'connected-shipping',
       title: 'Connected Shipping',
-      image: '/connection.png',
+      image: '/connected-shipping.jpg',
       text: 'Improve visibility and connectivity across shipping operations.'
     },
     {
       key: 'smart-cities',
       title: 'Smart Cities',
-      image: '/smart-city.jpg',
+      image: '/smart-cities.jpg',
       text: 'Create more connected and responsive urban environments.'
     }
   ]

@@ -3,12 +3,12 @@ import React from 'react'
 
 function Solution({ goToPage }) {
   const solutions = [
-    { title: 'Energy', image: '/energy.png', number: '01' },
-    { title: 'Smart Utilities', image: '/utilities.png', number: '02' },
-    { title: 'Industry 4.0', image: '/industry-4.0.png', number: '03' },
-    { title: 'Road Safety', image: '/road-safety.png', number: '04' },
-    { title: 'Connected Shipping', image: '/connection.png', number: '05' },
-    { title: 'Smart Cities', image: '/smart-city.jpg', number: '06' }
+    { title: 'Energy', image: '/energy.jpg', number: '01' },
+    { title: 'Smart Utilities', image: '/smart-utilities.jpg', number: '02' },
+    { title: 'Industry 4.0', image: '/industry4.0.jpg', number: '03' },
+    { title: 'Road Safety', image: '/road-safety.jpg', number: '04' },
+    { title: 'Connected Shipping', image: '/connected-shipping.jpg', number: '05' },
+    { title: 'Smart Cities', image: '/smart-cities.jpg', number: '06' }
   ]
 
   return (
@@ -32,7 +32,7 @@ function Solution({ goToPage }) {
 
             <div className="solution-card-content">
               <h3>{item.title}</h3>
-              <span className="solution-arrow">↗</span>
+              <span className="solution-arrow"> ↗ </span>
             </div>
           </article>
         ))}
