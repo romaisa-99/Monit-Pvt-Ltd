@@ -66,7 +66,6 @@ function Technology({ goToPage }) {
         </button>
       </section>
     </div>
-  )
+  ) 
 }
-
 export default Technology
