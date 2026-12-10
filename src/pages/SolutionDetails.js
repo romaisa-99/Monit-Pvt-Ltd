@@ -2,208 +2,134 @@
 import React from 'react'
 
 function SolutionDetails({ solutionKey, goToPage }) {
-
-  const solutionData = {
+  const details = {
     energy: {
       title: 'Energy',
       image: '/energy.png',
-      intro: 'Smarter energy management through connected technology and intelligent monitoring.',
-      description: 'Monit helps businesses monitor and manage critical energy assets and infrastructure. By making useful operational data more accessible, businesses can better understand performance, identify potential issues and make informed decisions.',
-      features: [
-        'Monitor energy assets and infrastructure.',
-        'Understand equipment performance through data.',
-        'Identify unusual patterns and potential issues.',
-        'Support better energy forecasting and planning.'
-      ],
-      benefits: [
-        'Improved visibility of energy operations.',
-        'Better asset management.',
-        'More informed operational decisions.'
-      ]
+      intro: 'Smarter management for energy infrastructure.',
+      description: 'Technology can help organisations monitor energy assets, understand performance and make more informed operational decisions.',
+      features: ['Asset monitoring', 'Performance visibility', 'Data-driven insights'],
+      benefits: ['Improved operational visibility', 'Better-informed decisions', 'More efficient asset management']
     },
 
     'smart-utilities': {
       title: 'Smart Utilities',
       image: '/utilities.png',
-      intro: 'Making utility operations more connected, efficient and easier to manage.',
-      description: 'Monit supports utility operations with connected technology that helps businesses monitor assets, understand operational performance and manage resources more effectively.',
-      features: [
-        'Monitor utility assets and equipment.',
-        'Improve visibility of energy distribution.',
-        'Identify unusual asset performance.',
-        'Support outage monitoring and management.'
-      ],
-      benefits: [
-        'Better understanding of utility operations.',
-        'Improved asset monitoring.',
-        'More efficient resource management.'
-      ]
+      intro: 'Making essential utility operations smarter.',
+      description: 'Connected systems can support the monitoring and management of important utility services and infrastructure.',
+      features: ['Connected monitoring', 'Operational data', 'System visibility'],
+      benefits: ['Better service awareness', 'Improved monitoring', 'Smarter resource management']
     },
 
     'industry-4': {
       title: 'Industry 4.0',
       image: '/industry-4.0.png',
-      intro: 'Connecting industrial systems to support smarter and more efficient operations.',
-      description: 'Monit supports Industry 4.0 through connected devices, data and intelligent technology. These capabilities help businesses understand their operations and make better use of information collected from industrial equipment.',
-      features: [
-        'Connect industrial devices and systems.',
-        'Collect and monitor operational data.',
-        'Support machine learning applications.',
-        'Improve visibility across industrial processes.'
-      ],
-      benefits: [
-        'Better operational insights.',
-        'More connected industrial systems.',
-        'Support for smarter business decisions.'
-      ]
+      intro: 'Bringing digital intelligence into industry.',
+      description: 'Modern industrial environments can benefit from connected devices, automation and data-driven processes.',
+      features: ['Industrial connectivity', 'Smart monitoring', 'Digital processes'],
+      benefits: ['Improved visibility', 'More informed operations', 'Connected workflows']
     },
 
     'road-safety': {
       title: 'Road Safety',
       image: '/road-safety.png',
-      intro: 'Supporting safer roads, fleets and working environments through intelligent monitoring.',
-      description: 'Monit provides intelligent road safety solutions to help fleet operators monitor vehicles, support worker safety and improve operational visibility. Its Sentinel solution supports fleet and asset monitoring.',
-      features: [
-        'Monitor fleet and asset performance.',
-        'Support driver and worker safety.',
-        'Improve visibility of fleet operations.',
-        'Support connected monitoring solutions.'
-      ],
-      benefits: [
-        'Improved fleet visibility.',
-        'Better safety monitoring.',
-        'More informed fleet management.'
-      ]
+      intro: 'Supporting safer and smarter mobility.',
+      description: 'Connected technology can help improve awareness of road conditions, transport activity and safety-related information.',
+      features: ['Connected systems', 'Monitoring capabilities', 'Data insights'],
+      benefits: ['Improved awareness', 'Better information flow', 'Smarter transport operations']
     },
 
     'connected-shipping': {
       title: 'Connected Shipping',
       image: '/connection.png',
-      intro: 'Connecting vessels and remote fleets for smarter shipping operations.',
-      description: 'Monit supports connected shipping by helping businesses manage remote fleets through intelligent systems and connected technology. This approach can help improve access to operational information and support more efficient vessel management.',
-      features: [
-        'Connect remote fleet systems.',
-        'Monitor vessel operations.',
-        'Support efficient data communication.',
-        'Enable intelligent systems onboard vessels.'
-      ],
-      benefits: [
-        'Better visibility of remote operations.',
-        'More efficient fleet management.',
-        'Improved access to operational data.'
-      ]
+      intro: 'Creating better visibility across shipping operations.',
+      description: 'Digital connectivity can help organisations understand movement, coordinate processes and access operational information.',
+      features: ['Connected tracking', 'Operational visibility', 'Information sharing'],
+      benefits: ['Improved coordination', 'Better visibility', 'More informed planning']
     },
 
     'smart-cities': {
-      title: 'Smart Cities & Buildings',
+      title: 'Smart Cities',
       image: '/smart-city.jpg',
-      intro: 'Building smarter spaces through connected infrastructure and intelligent technology.',
-      description: 'Monit supports smart buildings and cities through connected infrastructure and intelligent systems. Technology such as smart HVAC control can help improve building efficiency and support better resource management.',
-      features: [
-        'Support smart building management.',
-        'Monitor connected infrastructure.',
-        'Improve HVAC control and efficiency.',
-        'Support better use of operational data.'
-      ],
-      benefits: [
-        'Improved building efficiency.',
-        'Better infrastructure monitoring.',
-        'More effective resource management.'
-      ]
+      intro: 'Building more connected urban environments.',
+      description: 'Smart technology can support better management of urban infrastructure and help cities respond to changing needs.',
+      features: ['Connected infrastructure', 'Smart monitoring', 'Data-led planning'],
+      benefits: ['Improved urban awareness', 'Better resource management', 'Connected city services']
     }
   }
 
-  const solution = solutionData[solutionKey]
+  const solution = details[solutionKey]
 
   if (!solution) {
     return (
-      <section className="solution-details-page">
-        <h1>Solution Not Found</h1>
-
-        <button
-          className="site-button"
-          onClick={() => goToPage('/solutions')}
-        >
-          See More
+      <section className="page-hero">
+        <h1>Solution not found</h1>
+        <button onClick={() => goToPage('/solutions')}>
+          Back to Solutions
         </button>
       </section>
     )
   }
 
   return (
-    <section className="solution-details-page">
-
-      <div className="solution-details-hero">
-
-        <div className="solution-details-text">
+    <div className="inner-page">
+      <section className="detail-hero">
+        <div className="detail-hero-text">
+          <span className="eyebrow">OUR SOLUTIONS</span>
           <h1>{solution.title}</h1>
-
           <h2>{solution.intro}</h2>
-
           <p>{solution.description}</p>
+
+          <button onClick={() => goToPage('/contact')}>
+            Discuss Your Requirements <span>↗</span>
+          </button>
         </div>
 
-        <div className="solution-details-image">
+        <div className="detail-hero-image">
           <img src={solution.image} alt={solution.title} />
         </div>
+      </section>
 
-      </div>
+      <section className="detail-information">
+        <div>
+          <span className="eyebrow">WHAT IT INCLUDES</span>
+          <h2>Key capabilities</h2>
 
-      <div className="solution-details-content">
-
-        <div className="solution-info-box">
-          <h2>Key Features</h2>
-
-          <ul>
-            {solution.features.map((feature, index) => (
-              <li key={index}>{feature}</li>
-            ))}
-          </ul>
+          {solution.features.map((feature) => (
+            <div className="detail-list-item" key={feature}>
+              <span>＋</span>
+              {feature}
+            </div>
+          ))}
         </div>
 
-        <div className="solution-info-box">
-          <h2>Key Benefits</h2>
+        <div>
+          <span className="eyebrow">THE VALUE</span>
+          <h2>Potential benefits</h2>
 
-          <ul>
-            {solution.benefits.map((benefit, index) => (
-              <li key={index}>{benefit}</li>
-            ))}
-          </ul>
+          {solution.benefits.map((benefit) => (
+            <div className="detail-list-item" key={benefit}>
+              <span>↗</span>
+              {benefit}
+            </div>
+          ))}
         </div>
+      </section>
 
-      </div>
-
-     
-<div className="solution-details-contact">
-
-  <h2>Interested in this solution?</h2>
-
-  <p>
-    Get in touch with our team to discover how Monit can support your business.
-  </p>
-
-  <div className="solution-details-buttons">
-
-    <button
-      className="site-button"
-      onClick={() => goToPage('/solutions')}
-    >
-      See More
-    </button>
-
-    <button
-      className="site-button get-in-touch-btn"
-      onClick={() => goToPage('/contact')}
-    >
-      Get in Touch
-    </button>
-
-  </div>
-
-</div>
-
-
-    </section>
+      <section className="inner-cta">
+        <h2>Want to explore this solution?</h2>
+        <p>Get in touch with our team to discuss your requirements.</p>
+        <button onClick={() => goToPage('/contact')}>
+          Get in Touch <span>↗</span>
+        </button>
+        <button
+          className="cta-secondary"
+          onClick={() => goToPage('/solutions')}
+        >
+          See All Solutions
+        </button>
+      </section>
+    </div>
   )
 }
 

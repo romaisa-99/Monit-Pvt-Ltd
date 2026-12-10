@@ -1,101 +1,72 @@
 
 import React from 'react'
 
-function Technology() {
+function Technology({ goToPage }) {
+  const technologies = [
+    {
+      title: 'Data Analytics',
+      image: '/technology/analytics.jpg',
+      text: 'Transform information into useful insights that support smarter planning and decision-making.'
+    },
+    {
+      title: 'Cloud Integration',
+      image: '/technology/cloud.jpg',
+      text: 'Connect digital systems and information through flexible cloud-based environments.'
+    },
+    {
+      title: 'Connectivity',
+      image: '/technology/connectivity.jpg',
+      text: 'Bring devices, platforms and people together through connected technologies.'
+    },
+    {
+      title: 'Edge Computing',
+      image: '/technology/edge.jpg',
+      text: 'Process information closer to where it is generated to support responsive operations.'
+    },
+    {
+      title: 'Sensor Technology',
+      image: '/technology/sensors.jpg',
+      text: 'Collect real-world information to help monitor assets, environments and processes.'
+    }
+  ]
+
   return (
-    <section className="technology-page">
+    <div className="inner-page">
+      <section className="page-hero">
+        <span className="eyebrow">THE TECHNOLOGY BEHIND IT</span>
+        <h1>Innovation that <span>connects.</span></h1>
+        <p>
+          Discover the technologies that help create connected,
+          informed and more efficient operational environments.
+        </p>
+      </section>
 
-      <h1>Our Technology</h1>
+      <section className="technology-page-list">
+        {technologies.map((item, index) => (
+          <article className="technology-page-item" key={item.title}>
+            <div className="technology-page-image">
+              <img src={item.image} alt={item.title} />
+            </div>
 
-      <p className="technology-intro">
-        Discover the technologies that help businesses work smarter and improve their daily operations.
-      </p>
+            <div className="technology-page-content">
+              <span className="eyebrow">0{index + 1} / 05</span>
+              <h2>{item.title}</h2>
+              <p>{item.text}</p>
+              <div className="technology-line"></div>
+              <span className="technology-caption">CONNECTED TECHNOLOGY · SMARTER OPERATIONS</span>
+            </div>
+          </article>
+        ))}
+      </section>
 
-      <div className="technology-row">
-
-        <div className="technology-text">
-          <h2>Analytics</h2>
-          <p>
-            Turn business data into useful information. Analytics helps businesses understand performance and make better decisions.
-          </p>
-        </div>
-
-        <div className="technology-image">
-          <img src="/technology/analytics.jpg" alt="Analytics" />
-          {/* <video controls> <source src="video.mp4" type="video/mp4"> </video> */}
-        </div>
-
-      </div>
-
-      <div className="technology-row">
-
-        <div className="technology-image">
-          <img src="/technology/cloud.jpg" alt="Cloud Integration" />
-        </div>
-
-        <div className="technology-text">
-          <h2>Cloud Integration</h2>
-          <p>
-            Connect different systems and applications
-            through cloud technology. It makes information
-            easier to access and manage.
-          </p>
-        </div>
-
-      </div>
-
-      <div className="technology-row">
-
-        <div className="technology-text">
-          <h2>Connectivity</h2>
-          <p>
-            Connect devices and equipment to improve
-            communication and information sharing
-            between different systems.
-          </p>
-        </div>
-
-        <div className="technology-image">
-          <img src="/technology/connectivity.jpg" alt="Connectivity" />
-        </div>
-
-      </div>
-
-      <div className="technology-row">
-
-        <div className="technology-image">
-          <img src="/technology/edge.jpg" alt="Edge Computing" />
-        </div>
-
-        <div className="technology-text">
-          <h2>Edge Computing</h2>
-          <p>
-            Process information closer to where it is
-            collected. This helps systems respond faster
-            and reduces delays.
-          </p>
-        </div>
-
-      </div>
-
-      <div className="technology-row">
-
-        <div className="technology-text">
-          <h2>Sensor Technology</h2>
-          <p>
-            Sensors collect information from the
-            surrounding environment and help businesses
-            monitor different activities.
-          </p>
-        </div>
-
-        <div className="technology-image">
-          <img src="/technology/sensors.jpg" alt="Sensor Technology" />
-        </div>
-
-      </div>
-
-    </section>
+      <section className="inner-cta">
+        <h2>Let's find the right approach.</h2>
+        <p>Talk to us about your technology requirements.</p>
+        <button onClick={() => goToPage('/contact')}>
+          Contact Us <span>↗</span>
+        </button>
+      </section>
+    </div>
   )
 }
 

@@ -1,72 +1,114 @@
 
-import React from 'react'
+import React, { useState } from 'react'
 
 function Contact() {
+  const [submitted, setSubmitted] = useState(false)
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    setSubmitted(true)
+  }
+
   return (
-    <section className="contact-page">
+    <div className="inner-page">
+      <section className="page-hero">
+        <span className="eyebrow">LET'S CONNECT</span>
+        <h1>Have a challenge? <span>Let's talk.</span></h1>
+        <p>
+          Tell us a little about your requirements.
+          We'd love to hear what you're working on.
+        </p>
+      </section>
 
-      <div className="contact-left">
-        <p className="contact-small-heading">CONNECT WITH US</p>
-
-        <h1>We’d love to show you around</h1>
-
-        <p className="contact-intro">With Monit, you can:</p>
-
-        <div className="contact-benefits">
-          <p><span>✓</span> Improve workplace safety and monitoring.</p>
-          <p><span>✓</span> Connect devices and manage operations.</p>
-          <p><span>✓</span> Make smarter decisions using technology.</p>
-        </div>
-
-        <hr />
-
-        <h3>Building smarter industries together</h3>
-
-        <div className="contact-highlights">
-          <div>Smart<br />Technology</div>
-          <div>Better<br />Efficiency</div>
-          <div>Safer<br />Operations</div>
-        </div>
-      </div>
-
-      <div className="contact-right">
-        <form className="contact-form">
-
-          <h2>Schedule a Consultation</h2>
-
-          <div className="form-row">
-            <input type="text" placeholder="First name" required />
-            <input type="text" placeholder="Last name" required />
-          </div>
-
-          <input type="tel" placeholder="Phone number" required />
-
-          <input type="email" placeholder="Company email" required />
-
-          <input type="text" placeholder="Company name" required />
-
-          <select required defaultValue="">
-            <option value="" disabled>Fleet size</option>
-            <option>1–10</option>
-            <option>11–50</option>
-            <option>51–100</option>
-            <option>101–500</option>
-            <option>500+</option>
-          </select>
-
-          <button className="site-button" type="submit">
-            Get in Touch
-          </button>
-
-          <p className="contact-privacy">
-            By submitting this form, you agree to be contacted by Monit
-            regarding your inquiry.
+      <section className="contact-section">
+        <div className="contact-info">
+          <span className="eyebrow">START A CONVERSATION</span>
+          <h2>Let's make something <span>better.</span></h2>
+          <p>
+            Share your details and a short description of
+            what you need. Our team can then understand
+            your enquiry.
           </p>
 
-        </form>
-      </div>
+          <div className="contact-note">
+            <span>01</span>
+            <div>
+              <h3>Tell us about your project</h3>
+              <p>Give us an overview of your requirements.</p>
+            </div>
+          </div>
 
-    </section>
+          <div className="contact-note">
+            <span>02</span>
+            <div>
+              <h3>Let's explore possibilities</h3>
+              <p>Start a conversation about potential solutions.</p>
+            </div>
+          </div>
+        </div>
+
+        <form className="contact-form" onSubmit={handleSubmit}>
+          {submitted ? (
+            <div className="form-success">
+              <span>✓</span>
+              <h2>Thank you!</h2>
+              <p>Your details have been entered successfully.</p>
+              <small>
+                This is a front-end demo. Connect a backend or form
+                service to actually send enquiries.
+              </small>
+              <button type="button" onClick={() => setSubmitted(false)}>
+                Send Another Enquiry
+              </button>
+            </div>
+          ) : (
+            <>
+              <h2>Send us a message</h2>
+
+              <div className="form-row">
+                <label>
+                  First Name
+                  <input type="text" placeholder="Your first name" required />
+                </label>
+
+                <label>
+                  Last Name
+                  <input type="text" placeholder="Your last name" required />
+                </label>
+              </div>
+
+              <label>
+                Email Address
+                <input type="email" placeholder="name@example.com" required />
+              </label>
+
+              <label>
+                Phone Number
+                <input type="tel" placeholder="Your phone number" />
+              </label>
+
+              <label>
+                Company
+                <input type="text" placeholder="Company name" />
+              </label>
+
+              <label>
+                Tell us about your requirements
+                <textarea
+                  rows="4"
+                  placeholder="How can we help?"
+                  required
+                ></textarea>
+              </label>
+
+              <button type="submit">
+                Submit Enquiry <span>↗</span>
+              </button>
+            </>
+          )}
+        </form>
+      </section>
+    </div>
   )
 }
 

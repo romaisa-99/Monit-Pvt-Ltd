@@ -2,78 +2,80 @@
 import React from 'react'
 
 function Solutions({ goToPage }) {
-
   const solutions = [
     {
       key: 'energy',
-      image: '/energy.png',
       title: 'Energy',
-      description: 'Manage and maintain critical energy assets, components and infrastructure to extend remaining useful life and improve energy forecasts to optimise performance and grid demand and availability.'
+      image: '/energy.png',
+      text: 'Improve visibility and management of energy assets and infrastructure.'
     },
     {
       key: 'smart-utilities',
-      image: '/utilities.png',
       title: 'Smart Utilities',
-      description: 'Optimise asset performance through improved outage management and energy distribution, predicting asset anomalies to increase resolution time and better understand customer needs and pain points.'
+      image: '/utilities.png',
+      text: 'Support smarter monitoring and management of essential utilities.'
     },
     {
       key: 'industry-4',
-      image: '/industry-4.0.png',
       title: 'Industry 4.0',
-      description: 'Enhance and enable your Industry 4.0 strategy by embracing Monit to deliver machine learning that is more scalable, cost and data efficient and private with a greater degree of device autonomy.'
+      image: '/industry-4.0.png',
+      text: 'Bring digital technologies and connected processes into industry.'
     },
     {
       key: 'road-safety',
-      image: '/road-safety.png',
       title: 'Road Safety',
-      description: 'We have developed an end-to-end intelligent road safety solution called Sentinel that allows fleet operators to optimize asset and worker performance. As an addition to Sentinel, we have also developed an anti-theft solution which has helped to reduce cargo theft by up to 90% especially in the oil industry.'
+      image: '/road-safety.png',
+      text: 'Use connected technology to support safer roads and transport.'
     },
     {
       key: 'connected-shipping',
-      image: '/connection.png',
       title: 'Connected Shipping',
-      description: 'Manage and maintain your remote fleet securely and more cost efficiently by reducing the demand on satellite connectivity and deploying AI controlled systems into your vessels to operate intelligently.'
+      image: '/connection.png',
+      text: 'Improve visibility and connectivity across shipping operations.'
     },
     {
       key: 'smart-cities',
+      title: 'Smart Cities',
       image: '/smart-city.jpg',
-      title: 'Smart Cities & Buildings',
-      description: 'Smart HVAC control enables you to increase building efficiency. Optimise your solutions with intelligent infrastructure to make decisions at the source, and lower carbon emissions, reducing data transfer.'
+      text: 'Create more connected and responsive urban environments.'
     }
   ]
 
   return (
-    <section className="solutions-page">
+    <div className="inner-page">
+      <section className="page-hero">
+        <span className="eyebrow">WHAT WE OFFER</span>
+        <h1>Solutions for <span>real challenges.</span></h1>
+        <p>
+          Explore our range of technology solutions designed
+          to support smarter operations across different sectors.
+        </p>
+      </section>
 
-      <h1>Our Solutions</h1>
+      <section className="catalog-section">
+        <div className="catalog-grid">
+          {solutions.map((solution, index) => (
+            <article className="catalog-card" key={solution.key}>
+              <div className="catalog-image">
+                <img src={solution.image} alt={solution.title} />
+                <span>0{index + 1}</span>
+              </div>
 
-      <p className="solutions-intro">
-        Our modular technology is versatile and adaptable, delivering benefits across a wide range of domains.
-      </p>
+              <div className="catalog-content">
+                <h2>{solution.title}</h2>
+                <p>{solution.text}</p>
 
-      <div className="solutions-grid">
-
-        {solutions.map((solution) => (
-          <div className="solution-box" key={solution.key}>
-
-            <img src={solution.image} alt={solution.title} />
-
-            <h2>{solution.title}</h2>
-
-            <p>{solution.description}</p>
-
-            <a
-  className="explore-details"
-  onClick={() => goToPage(`/solution/${solution.key}`)}
->
-  Explore Details  →
-</a>
-          </div>
-        ))}
-
-      </div>
-
-    </section>
+                <button
+                  onClick={() => goToPage(`/solution/${solution.key}`)}
+                >
+                  Explore Details <span>↗</span>
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    </div>
   )
 }
 

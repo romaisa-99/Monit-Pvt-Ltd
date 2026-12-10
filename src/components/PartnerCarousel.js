@@ -1,10 +1,7 @@
 
-import React, { useRef, useEffect } from 'react'
+import React from 'react'
 
 function PartnerCarousel() {
-
-  const sliderRef = useRef(null)
-
   const partners = [
     '/partners/partner1.png',
     '/partners/partner2.png',
@@ -14,45 +11,20 @@ function PartnerCarousel() {
     '/partners/partner6.png'
   ]
 
-  useEffect(() => {
-
-    const slider = sliderRef.current
-
-    slider.scrollLeft = slider.scrollWidth / 2
-
-    const timer = setInterval(() => {
-
-      slider.scrollLeft -= 1
-
-      if (slider.scrollLeft <= 0) {
-        slider.scrollLeft = slider.scrollWidth / 2
-      }
-
-    }, 15)
-
-    return () => clearInterval(timer)
-
-  }, [])
-
   return (
     <section className="partners-section">
-
-      <h2> Trusted Globally</h2>
-
-      <div className="partners-slider" ref={sliderRef}>
-
-        <div className="partners-track">
-
-          {[...partners, ...partners].map((image, index) => (
-            <div className="partner-logo" key={index}>
-              <img src={image} alt="Partner logo" />
-            </div>
-          ))}
-
-        </div>
-
+      <div className="section-heading">
+        <span className="eyebrow">OUR NETWORK</span>
+        <h2>Working together for <span>what's next.</span></h2>
       </div>
 
+      <div className="partners-track">
+        {[...partners, ...partners].map((partner, index) => (
+          <div className="partner-logo" key={index}>
+            <img src={partner} alt={`Partner ${index + 1}`} />
+          </div>
+        ))}
+      </div>
     </section>
   )
 }

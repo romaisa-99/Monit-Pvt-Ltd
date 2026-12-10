@@ -2,67 +2,48 @@
 import React from 'react'
 
 function Solution({ goToPage }) {
+  const solutions = [
+    { title: 'Energy', image: '/energy.png', number: '01' },
+    { title: 'Smart Utilities', image: '/utilities.png', number: '02' },
+    { title: 'Industry 4.0', image: '/industry-4.0.png', number: '03' },
+    { title: 'Road Safety', image: '/road-safety.png', number: '04' },
+    { title: 'Connected Shipping', image: '/connection.png', number: '05' },
+    { title: 'Smart Cities', image: '/smart-city.jpg', number: '06' }
+  ]
+
   return (
-    <section className="solution" id="solution">
+    <section className="solution-section">
+      <div className="section-heading">
+        <span className="eyebrow">WHAT WE DO</span>
+        <h2>Solutions designed for a <span>connected world.</span></h2>
+        <p>
+          Practical technology solutions that help organisations
+          improve visibility, efficiency and everyday operations.
+        </p>
+      </div>
 
-      <h1>Our Solutions</h1>
+      <div className="solution-grid">
+        {solutions.map((item) => (
+          <article className="solution-card" key={item.number}>
+            <div className="solution-card-image">
+              <img src={item.image} alt={item.title} />
+              <span className="solution-number">{item.number}</span>
+            </div>
 
-      <p className="solution-text">
-        Our modular solutions are designed to connect different domains through smart technology.
-      </p>
-
-      <img className="solution-logo" src="/monit1.png" alt="Monit Logo" />
-
-      <svg className="solution-lines" viewBox="0 0 1200 160" preserveAspectRatio="none">
-        <path d="M600 0 C600 45 100 45 100 160" />
-        <path d="M600 0 C600 45 300 45 300 160" />
-        <path d="M600 0 C600 45 500 45 500 160" />
-        <path d="M600 0 C600 45 700 45 700 160" />
-        <path d="M600 0 C600 45 900 45 900 160" />
-        <path d="M600 0 C600 45 1100 45 1100 160" />
-      </svg>
-
-      <div className="solution-list">
-
-        <div className="solution-card">
-          <img src="/energy.png" alt="Energy" />
-          <span>Energy</span>
-        </div>
-
-        <div className="solution-card">
-          <img src="/utilities.png" alt="Smart Utilities" />
-          <span>Smart Utilities</span>
-        </div>
-
-        <div className="solution-card">
-          <img src="/industry-4.0.png" alt="Industry 4.0" />
-          <span>Industry 4.0</span>
-        </div>
-
-        <div className="solution-card">
-          <img src="/road-safety.png" alt="Road Safety" />
-          <span>Road Safety</span>
-        </div>
-
-        <div className="solution-card">
-          <img src="/connection.png" alt="Shipping" />
-          <span>Connected Shipping</span>
-        </div>
-
-        <div className="solution-card">
-          <img src="/smart-city.jpg" alt="Smart Cities" />
-          <span>Smart Cities</span>
-        </div>
-
+            <div className="solution-card-content">
+              <h3>{item.title}</h3>
+              <span className="solution-arrow">↗</span>
+            </div>
+          </article>
+        ))}
       </div>
 
       <button
-        className="site-button explore-btn"
+        className="section-button"
         onClick={() => goToPage('/solutions')}
       >
-        Explore
+        Explore All Solutions <span>↗</span>
       </button>
-
     </section>
   )
 }

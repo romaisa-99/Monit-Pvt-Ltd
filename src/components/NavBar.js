@@ -1,56 +1,63 @@
 
-import React from 'react'
+import React, { useState } from 'react'
 
-function NavBar({ goToPage }) {
+function NavBar({ goToPage, currentPath }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+
+  const links = [
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about' },
+    { name: 'Solutions', path: '/solutions' },
+    { name: 'Industries', path: '/industries' },
+    { name: 'Technology', path: '/technology' }
+  ]
+
+  const navigate = (path) => {
+    goToPage(path)
+    setMenuOpen(false)
+  }
+
   return (
-    <nav className="navbar">
+    <header className="navbar">
+      <div className="navbar-container">
 
-      <div className="logo">
-        <a href="/" onClick={(e) => { e.preventDefault(); goToPage('/') }}>
-          <img src="/monit.png" alt="Monit Logo" />
-        </a>
+        <div className="navbar-logo" onClick={() => goToPage('/')}>
+  <img src="/monit.png" alt="Monit Logo" />
+</div>
+
+        <button
+          className="menu-toggle"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation"
+        >
+          {menuOpen ? '✕' : '☰'}
+        </button>
+
+        <nav className={menuOpen ? 'nav-links active' : 'nav-links'}>
+          {links.map((link) => (
+            <a
+              key={link.path}
+              href={link.path}
+              className={currentPath === link.path ? 'nav-active' : ''}
+              onClick={(e) => {
+                e.preventDefault()
+                navigate(link.path)
+              }}
+            >
+              {link.name}
+            </a>
+          ))}
+        </nav>
+
+        <button
+          className="navbar-contact"
+          onClick={() => navigate('/contact')}
+        >
+          Let's Talk <span>↗</span>
+        </button>
+
       </div>
-
-      <ul className="nav-links">
-
-        <li>
-          <a href="/" onClick={(e) => { e.preventDefault(); goToPage('/') }}>
-            Home
-          </a>
-        </li>
-
-        <li>
-          <a href="/about" onClick={(e) => { e.preventDefault(); goToPage('/about') }}>
-            About Us
-          </a>
-        </li>
-
-        <li>
-          <a href="/solutions" onClick={(e) => { e.preventDefault(); goToPage('/solutions') }}>
-            Solutions
-          </a>
-        </li>
-
-        <li>
-          <a href="/industries" onClick={(e) => { e.preventDefault(); goToPage('/industries') }}>
-            Industries
-          </a>
-        </li>
-
-        <li>
-          <a href="/technology" onClick={(e) => { e.preventDefault(); goToPage('/technology') }}>
-            Technology
-          </a>
-        </li>
-
-        <li>
-          <a href="/contact" onClick={(e) => { e.preventDefault(); goToPage('/contact') }}>
-            Contact
-          </a>
-        </li>
-
-      </ul>
-    </nav>
+    </header>
   )
 }
 

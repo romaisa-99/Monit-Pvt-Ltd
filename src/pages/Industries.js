@@ -1,100 +1,94 @@
 
-import { useState } from 'react'
+import React, { useState } from 'react'
 
-function Industries() {
-  const [activeIndustry, setActiveIndustry] = useState('')
-
+function Industries({ goToPage }) {
   const industries = [
-    'Industrial',
-    'Construction',
-    'Utilities',
-    'Government',
-    'Logistics'
+    {
+      name: 'Industrial',
+      image: '/industrial-1.jpg',
+      description: 'Supporting industrial environments with connected systems, better monitoring and practical digital solutions.',
+      points: ['Asset visibility', 'Operational monitoring', 'Connected processes']
+    },
+    {
+      name: 'Construction',
+      image: '/construction-1.jpg',
+      description: 'Helping construction operations improve awareness, coordination and the management of resources.',
+      points: ['Site awareness', 'Equipment monitoring', 'Operational coordination']
+    },
+    {
+      name: 'Utilities',
+      image: '/utilities-1.jpg',
+      description: 'Supporting essential services through smarter infrastructure monitoring and connected information.',
+      points: ['Infrastructure visibility', 'Resource monitoring', 'Data insights']
+    },
+    {
+      name: 'Government',
+      image: '/government-1.jpg',
+      description: 'Enabling smarter public operations with connected technology and accessible operational information.',
+      points: ['Smart infrastructure', 'Service monitoring', 'Connected operations']
+    },
+    {
+      name: 'Logistics',
+      image: '/logistics-1.jpg',
+      description: 'Improving visibility across transport, movement and logistics operations.',
+      points: ['Fleet visibility', 'Movement monitoring', 'Operational insights']
+    }
   ]
 
-  const industryContent = {
-    Industrial: {
-      description: 'Smart technology solutions for industrial operations, helping businesses improve efficiency, monitoring and productivity.',
-      images: ['/industrial-1.jpg', '/industrial-2.jpg']
-    },
-    Construction: {
-      description: 'Technology that helps construction businesses monitor projects, improve safety and manage operations.',
-      images: ['/construction-1.jpg', '/construction-2.jpg']
-    },
-    Utilities: {
-      description: 'Connected solutions for better utility management, monitoring and resource efficiency.',
-      images: ['/utilities-1.jpg', '/utilities-2.jpg']
-    },
-    Government: {
-      description: 'Smart solutions that support public services, infrastructure and better decision-making.',
-      images: ['/government-1.jpg', '/government-2.jpg']
-    },
-    Logistics: {
-      description: 'Connected technology for tracking, monitoring and improving logistics operations.',
-      images: ['/logistics-1.jpg', '/logistics-2.jpg']
-    }
-  }
+  const [active, setActive] = useState(0)
+  const selected = industries[active]
 
   return (
-    <section className="industries-hero">
+    <div className="inner-page">
+      <section className="page-hero">
+        <span className="eyebrow">INDUSTRIES WE SUPPORT</span>
+        <h1>Different industries. <span>Smarter possibilities.</span></h1>
+        <p>
+          Explore how connected technology can support the
+          unique needs of different working environments.
+        </p>
+      </section>
 
-      <img
-        src="/indus.jpg"
-        alt=""
-        className="industries-background"
-      />
-
-      <div className="industries-overlay">
-
-        <h1>Supporting Businesses Across Industries</h1>
-
-        <div className="industries-content">
-
-          <div className="industry-buttons">
-            {industries.map((industry) => (
-              <button
-                key={industry}
-                className={`industry-btn ${activeIndustry === industry ? 'active' : ''}`}
-                onClick={() => setActiveIndustry(industry)}
-              >
-                {industry}
-              </button>
-            ))}
-          </div>
-
-          <div className="industry-display">
-
-            {activeIndustry === '' ? (
-              <video autoPlay muted loop playsInline>
-                <source src="/industry-intro.mp4" type="video/mp4" />
-              </video>
-            ) : (
-              <div className="industry-details">
-
-                <h2>{activeIndustry}</h2>
-
-                <p>{industryContent[activeIndustry].description}</p>
-
-                <div className="industry-images">
-                  {industryContent[activeIndustry].images.map((image) => (
-                    <img
-                      src={image}
-                      alt={activeIndustry}
-                      key={image}
-                    />
-                  ))}
-                </div>
-
-              </div>
-            )}
-
-          </div>
-
+      <section className="industries-explorer">
+        <div className="industry-tabs">
+          {industries.map((industry, index) => (
+            <button
+              key={industry.name}
+              className={active === index ? 'industry-tab active' : 'industry-tab'}
+              onClick={() => setActive(index)}
+            >
+              <span>0{index + 1}</span>
+              {industry.name}
+              <span>↗</span>
+            </button>
+          ))}
         </div>
 
-      </div>
+        <div className="industry-detail-panel">
+          <div className="industry-detail-image">
+            <img src={selected.image} alt={selected.name} />
+          </div>
 
-    </section>
+          <div className="industry-detail-content">
+            <span className="eyebrow">0{active + 1} / 05</span>
+            <h2>{selected.name}</h2>
+            <p>{selected.description}</p>
+
+            <h3>Areas of focus</h3>
+            {selected.points.map((point) => (
+              <div className="detail-list-item" key={point}>
+                <span>↗</span>
+                {point}
+              </div>
+            ))}
+
+            <button onClick={() => goToPage('/contact')}>
+              Talk to Our Team <span>↗</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
   )
 }
 

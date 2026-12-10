@@ -1,59 +1,32 @@
 
-import React, { useState, useEffect, useRef } from 'react'
+import React from 'react'
 
 function Stats() {
-  const [count, setCount] = useState(0)
-  const section = useRef(null)
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        let number = 0
-
-        const timer = setInterval(() => {
-          number += 2
-          setCount(number)
-
-          if (number >= 100) {
-            clearInterval(timer)
-          }
-        }, 40)
-
-        observer.disconnect()
-      }
-    })
-
-    observer.observe(section.current)
-
-    return () => observer.disconnect()
-  }, [])
+  const values = [
+    { number: '01', title: 'Connected Thinking', text: 'Bringing systems and information together.' },
+    { number: '02', title: 'Practical Innovation', text: 'Turning technology into useful solutions.' },
+    { number: '03', title: 'Smarter Decisions', text: 'Making operational insights easier to understand.' },
+    { number: '04', title: 'Future Focused', text: 'Building with tomorrow’s challenges in mind.' }
+  ]
 
   return (
-    <section className="stats-section" ref={section}>
-
-      <div className="stat-box">
-        <h2>{(2.5 * count / 100).toFixed(1)}b</h2>
-        <p>Packages Delivered a Year</p>
+    <section className="stats-section">
+      <div className="stats-heading">
+        <span className="eyebrow">THE MONIT APPROACH</span>
+        <h2>Technology should make <span>things better.</span></h2>
       </div>
 
-      <div className="stat-box">
-        <h2>{Math.round(95 * count / 100)}%</h2>
-        <p>Customer Service Satisfaction</p>
+      <div className="stats-grid">
+        {values.map((item) => (
+          <div className="stats-card" key={item.number}>
+            <span className="stats-number">{item.number}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        ))}
       </div>
-
-      <div className="stat-box">
-        <h2>{Math.round(60 * count / 100)}+</h2>
-        <p>Years of Fleet Service Experience</p>
-      </div>
-
-      <div className="stat-box">
-        <h2>{(2.7 * count / 100).toFixed(1)}k</h2>
-        <p>Vehicle Options Available</p>
-      </div>
-
     </section>
   )
 }
 
 export default Stats
- 
