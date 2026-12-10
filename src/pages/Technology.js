@@ -29,7 +29,6 @@ function Technology({ goToPage }) {
       text: 'Collect real-world information to help monitor assets, environments and processes.'
     }
   ]
-
   return (
     <div className="inner-page">
       <section className="page-hero">
