@@ -5,7 +5,7 @@ function IndustrySection({ goToPage }) {
   const industries = [
     { title: 'Industrial', image: '/industrial-1.jpg' },
     { title: 'Construction', image: '/construction-1.jpg' },
-    { title: 'Utilities', image: '/utilities-2.jpg' },
+    { title: 'Utilities', image: '/utilities-1.jpg' },
     { title: 'Government', image: '/government-1.jpg' },
     { title: 'Logistics', image: '/logistics-1.jpg' }
   ]
