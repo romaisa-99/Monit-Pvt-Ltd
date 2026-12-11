@@ -17,7 +17,7 @@ function Industries({ goToPage }) {
     },
     {
       name: 'Utilities',
-      image: '/utilities-1.jpg',
+      image: '/utilities-2.jpg',
       description: 'Supporting essential services through smarter infrastructure monitoring and connected information.',
       points: ['Infrastructure visibility', 'Resource monitoring', 'Data insights']
     },
