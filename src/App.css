@@ -320,6 +320,7 @@ img {
   margin-left: 10px;
 }
 
+
 /* ==============================
    SOLUTIONS
 ================================ */
@@ -350,26 +351,24 @@ img {
 }
 
 .solution-card-image {
-  height: 220px;
+  height: 300px;
   position: relative;
   overflow: hidden;
   background: #f5f9fc;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
+  padding: 0;
 }
 
 .solution-card-image img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
+  display: block;
   transition: transform 0.3s ease;
 }
 
 .solution-card:hover .solution-card-image img {
-  transform: scale(1.02);
+  transform: scale(1.03);
 }
 
 .solution-number {
@@ -399,6 +398,7 @@ img {
   color: var(--blue);
   font-size: 23px;
 }
+
 
 /* ==============================
    STATS
@@ -1446,7 +1446,7 @@ img {
   }
 
   .solution-card-image {
-    height: 190px;
+    height: 220px;
   }
 
   .solution-grid,
